@@ -1,0 +1,51 @@
+# cloudbuild.yaml — builds and pushes all four RJLD container images.
+#
+# Usage:
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions=_PROJECT_ID=YOUR_PROJECT_ID,_REGION=us-east1
+#
+# Requires the Artifact Registry repo created by rjld_gcp_setup.sh:
+#   ${_REGION}-docker.pkg.dev/${_PROJECT_ID}/rjld-images
+
+substitutions:
+  _PROJECT_ID: YOUR_PROJECT_ID
+  _REGION: us-east1
+  _REPO: rjld-images
+
+images:
+  - '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-collector:latest'
+  - '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-dashboard:latest'
+  - '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-training:latest'
+  - '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-scoring:latest'
+  - '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-batch-reenrich:latest'
+
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.collector', '-t',
+           '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-collector:latest', '.']
+    id: build-collector
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.dashboard', '-t',
+           '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-dashboard:latest', '.']
+    id: build-dashboard
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.training', '-t',
+           '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-training:latest', '.']
+    id: build-training
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.scoring', '-t',
+           '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-scoring:latest', '.']
+    id: build-scoring
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.batch-reenrich', '-t',
+           '${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_REPO}/rjld-batch-reenrich:latest', '.']
+    id: build-batch-reenrich
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_HIGHCPU_8'
+timeout: '2400s'

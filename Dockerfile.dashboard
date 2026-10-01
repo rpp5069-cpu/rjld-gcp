@@ -1,0 +1,25 @@
+# ── RJLD Dashboard — Cloud Run Job image ─────────────────────────────────────
+# Rebuilds the dashboard HTML from BigQuery (job_postings_enriched +
+# job_postings_labeled) and the GCS network JSON, then uploads it to GCS.
+# Triggered as the final step of the Vertex AI Aim 2 pipeline
+# (rjld_vertex_pipeline.py) and can also be run standalone after any
+# Dataflow batch re-enrichment.
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements-pipeline.txt .
+RUN pip install --no-cache-dir -r requirements-pipeline.txt
+
+COPY rjld_labels.py .
+COPY rjld_onet_utils.py .
+COPY dashboard_builder.py .
+
+CMD ["python", "-c", "\
+import os; \
+from dashboard_builder import load_dashboard_data, build_and_upload_dashboard; \
+df, network_json = load_dashboard_data(); \
+uri = build_and_upload_dashboard(df, network_json=network_json, project_id=os.environ.get('GCP_PROJECT'), bucket=os.environ.get('GCS_BUCKET')); \
+print(f'Dashboard complete: {uri}')\
+"]

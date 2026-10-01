@@ -1,0 +1,23 @@
+# ── RJLD Aim 2 Scoring — Vertex AI Batch Prediction / Cloud Run Job image ────
+# Bundles the three Aim 2 post-training steps that don't need a GPU:
+#   rjld_annotation_export.py  (export_annotation_batch, IAA, merge_into_gold)
+#   rjld_multilabel_predict.py (batch scoring against job_postings_enriched)
+#   rjld_cooccurrence.py       (co-occurrence + network export)
+# rjld_vertex_pipeline.py invokes each by overriding CMD's module at run time.
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements-ml.txt .
+RUN pip install --no-cache-dir -r requirements-ml.txt
+
+COPY rjld_labels.py .
+COPY rjld_annotation_export.py .
+COPY rjld_multilabel_predict.py .
+COPY rjld_cooccurrence.py .
+
+# No fixed ENTRYPOINT — rjld_vertex_pipeline.py's container components each
+# pass the specific script (rjld_multilabel_predict.py or
+# rjld_cooccurrence.py) as the run command.
+CMD ["python", "--version"]
