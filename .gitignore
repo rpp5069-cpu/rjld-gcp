@@ -1,0 +1,44 @@
+# Credentials & secrets
+.env
+*.env
+pipeline-env.sh
+.pgpass
+*-sa-key.json
+*service-account*.json
+*credentials*.json
+*credential*.json
+*secret*.json
+
+# Data exports / large files
+*.csv
+*.parquet
+*.duckdb
+data/
+data*/
+
+# Local HTML dashboard exports
+local_dashboard.html
+rjld_dashboard_*.html
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

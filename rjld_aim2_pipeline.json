@@ -1,0 +1,547 @@
+{
+  "components": {
+    "comp-batch-predict-op": {
+      "executorLabel": "exec-batch-predict-op",
+      "inputDefinitions": {
+        "parameters": {
+          "bq_dataset": {
+            "parameterType": "STRING"
+          },
+          "model_gcs_dir": {
+            "parameterType": "STRING"
+          },
+          "model_version": {
+            "parameterType": "STRING"
+          },
+          "project": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-condition-1": {
+      "dag": {
+        "tasks": {
+          "batch-predict-op": {
+            "cachingOptions": {
+              "enableCache": true
+            },
+            "componentRef": {
+              "name": "comp-batch-predict-op"
+            },
+            "inputs": {
+              "parameters": {
+                "bq_dataset": {
+                  "componentInputParameter": "pipelinechannel--bq_dataset"
+                },
+                "model_gcs_dir": {
+                  "componentInputParameter": "pipelinechannel--output_gcs_dir"
+                },
+                "model_version": {
+                  "componentInputParameter": "pipelinechannel--model_version"
+                },
+                "project": {
+                  "componentInputParameter": "pipelinechannel--project"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "batch-predict-op"
+            }
+          },
+          "cooccurrence-op": {
+            "cachingOptions": {
+              "enableCache": true
+            },
+            "componentRef": {
+              "name": "comp-cooccurrence-op"
+            },
+            "dependentTasks": [
+              "batch-predict-op"
+            ],
+            "inputs": {
+              "parameters": {
+                "bq_dataset": {
+                  "componentInputParameter": "pipelinechannel--bq_dataset"
+                },
+                "bucket": {
+                  "componentInputParameter": "pipelinechannel--bucket"
+                },
+                "model_version": {
+                  "componentInputParameter": "pipelinechannel--model_version"
+                },
+                "project": {
+                  "componentInputParameter": "pipelinechannel--project"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "cooccurrence-op"
+            }
+          },
+          "rebuild-dashboard-op": {
+            "cachingOptions": {
+              "enableCache": true
+            },
+            "componentRef": {
+              "name": "comp-rebuild-dashboard-op"
+            },
+            "dependentTasks": [
+              "cooccurrence-op"
+            ],
+            "inputs": {
+              "parameters": {
+                "bq_dataset": {
+                  "componentInputParameter": "pipelinechannel--bq_dataset"
+                },
+                "bucket": {
+                  "componentInputParameter": "pipelinechannel--bucket"
+                },
+                "project": {
+                  "componentInputParameter": "pipelinechannel--project"
+                }
+              }
+            },
+            "taskInfo": {
+              "name": "rebuild-dashboard-op"
+            }
+          }
+        }
+      },
+      "inputDefinitions": {
+        "parameters": {
+          "pipelinechannel--bq_dataset": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--bucket": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--evaluate-gate-op-Output": {
+            "parameterType": "BOOLEAN"
+          },
+          "pipelinechannel--model_version": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--output_gcs_dir": {
+            "parameterType": "STRING"
+          },
+          "pipelinechannel--project": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-cooccurrence-op": {
+      "executorLabel": "exec-cooccurrence-op",
+      "inputDefinitions": {
+        "parameters": {
+          "bq_dataset": {
+            "parameterType": "STRING"
+          },
+          "bucket": {
+            "parameterType": "STRING"
+          },
+          "model_version": {
+            "parameterType": "STRING"
+          },
+          "project": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-evaluate-gate-op": {
+      "executorLabel": "exec-evaluate-gate-op",
+      "inputDefinitions": {
+        "parameters": {
+          "min_f1_macro": {
+            "parameterType": "NUMBER_DOUBLE"
+          },
+          "model_gcs_dir": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "parameters": {
+          "Output": {
+            "parameterType": "BOOLEAN"
+          }
+        }
+      }
+    },
+    "comp-export-annotation-batch-op": {
+      "executorLabel": "exec-export-annotation-batch-op",
+      "inputDefinitions": {
+        "parameters": {
+          "bq_dataset": {
+            "parameterType": "STRING"
+          },
+          "bucket": {
+            "parameterType": "STRING"
+          },
+          "n_per_label": {
+            "parameterType": "NUMBER_INTEGER"
+          },
+          "project": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-rebuild-dashboard-op": {
+      "executorLabel": "exec-rebuild-dashboard-op",
+      "inputDefinitions": {
+        "parameters": {
+          "bq_dataset": {
+            "parameterType": "STRING"
+          },
+          "bucket": {
+            "parameterType": "STRING"
+          },
+          "project": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    },
+    "comp-train-op": {
+      "executorLabel": "exec-train-op",
+      "inputDefinitions": {
+        "parameters": {
+          "bq_dataset": {
+            "parameterType": "STRING"
+          },
+          "epochs": {
+            "parameterType": "NUMBER_INTEGER"
+          },
+          "experiment": {
+            "parameterType": "STRING"
+          },
+          "model_name": {
+            "parameterType": "STRING"
+          },
+          "output_gcs_dir": {
+            "parameterType": "STRING"
+          },
+          "project": {
+            "parameterType": "STRING"
+          },
+          "region": {
+            "parameterType": "STRING"
+          }
+        }
+      }
+    }
+  },
+  "deploymentSpec": {
+    "executors": {
+      "exec-batch-predict-op": {
+        "container": {
+          "args": [
+            "--project",
+            "{{$.inputs.parameters['project']}}",
+            "--bq_dataset",
+            "{{$.inputs.parameters['bq_dataset']}}",
+            "--model_gcs_dir",
+            "{{$.inputs.parameters['model_gcs_dir']}}",
+            "--model_version",
+            "{{$.inputs.parameters['model_version']}}"
+          ],
+          "command": [
+            "python",
+            "rjld_multilabel_predict.py"
+          ],
+          "image": "us-east1-docker.pkg.dev/{{$.inputs.parameters['project']}}/rjld-images/rjld-scoring:latest"
+        }
+      },
+      "exec-cooccurrence-op": {
+        "container": {
+          "args": [
+            "--project",
+            "{{$.inputs.parameters['project']}}",
+            "--bq_dataset",
+            "{{$.inputs.parameters['bq_dataset']}}",
+            "--model_version",
+            "{{$.inputs.parameters['model_version']}}",
+            "--bucket",
+            "{{$.inputs.parameters['bucket']}}"
+          ],
+          "command": [
+            "python",
+            "rjld_cooccurrence.py"
+          ],
+          "image": "us-east1-docker.pkg.dev/{{$.inputs.parameters['project']}}/rjld-images/rjld-scoring:latest"
+        }
+      },
+      "exec-evaluate-gate-op": {
+        "container": {
+          "args": [
+            "--executor_input",
+            "{{$}}",
+            "--function_to_execute",
+            "evaluate_gate_op"
+          ],
+          "command": [
+            "sh",
+            "-c",
+            "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip || python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --quiet --no-warn-script-location 'kfp==2.7.0' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"'  &&  python3 -m pip install --quiet --no-warn-script-location 'google-cloud-storage' && \"$0\" \"$@\"\n",
+            "sh",
+            "-ec",
+            "program_path=$(mktemp -d)\n\nprintf \"%s\" \"$0\" > \"$program_path/ephemeral_component.py\"\n_KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         \"$program_path/ephemeral_component.py\"                         \"$@\"\n",
+            "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import *\n\ndef evaluate_gate_op(model_gcs_dir: str, min_f1_macro: float) -> bool:\n    \"\"\"Reads metrics.json written by rjld_multilabel_train.py and gates registration on f1_macro.\"\"\"\n    import json\n    from google.cloud import storage\n\n    bucket_name, _, prefix = model_gcs_dir[5:].partition(\"/\")\n    client = storage.Client()\n    blob = client.bucket(bucket_name).blob(f\"{prefix}/metrics.json\")\n    metrics = json.loads(blob.download_as_text())\n    f1_macro = metrics.get(\"eval_f1_macro\", metrics.get(\"f1_macro\", 0.0))\n    print(f\"f1_macro={f1_macro:.4f} (gate={min_f1_macro})\")\n    return f1_macro >= min_f1_macro\n\n"
+          ],
+          "image": "python:3.11-slim"
+        }
+      },
+      "exec-export-annotation-batch-op": {
+        "container": {
+          "args": [
+            "{{$.inputs.parameters['n_per_label']}}",
+            "{{$.inputs.parameters['project']}}",
+            "{{$.inputs.parameters['bq_dataset']}}",
+            "{{$.inputs.parameters['bucket']}}"
+          ],
+          "command": [
+            "python",
+            "-c",
+            "import sys; from rjld_annotation_export import export_annotation_batch; n = int(sys.argv[1]); proj = sys.argv[2]; ds = sys.argv[3]; bkt = sys.argv[4]; print(export_annotation_batch(n_per_label=n, project_id=proj, dataset=ds, bucket=bkt))"
+          ],
+          "image": "us-east1-docker.pkg.dev/{{$.inputs.parameters['project']}}/rjld-images/rjld-scoring:latest"
+        }
+      },
+      "exec-rebuild-dashboard-op": {
+        "container": {
+          "args": [
+            "{{$.inputs.parameters['project']}}",
+            "{{$.inputs.parameters['bq_dataset']}}",
+            "{{$.inputs.parameters['bucket']}}"
+          ],
+          "command": [
+            "python",
+            "-c",
+            "import sys; from dashboard_builder import load_dashboard_data, build_and_upload_dashboard; proj = sys.argv[1]; ds = sys.argv[2]; bkt = sys.argv[3]; df, net = load_dashboard_data(project_id=proj, dataset=ds, bucket=bkt); print(build_and_upload_dashboard(df, project_id=proj, bucket=bkt, network_json=net))"
+          ],
+          "image": "us-east1-docker.pkg.dev/{{$.inputs.parameters['project']}}/rjld-images/rjld-dashboard:latest"
+        }
+      },
+      "exec-train-op": {
+        "container": {
+          "args": [
+            "--project",
+            "{{$.inputs.parameters['project']}}",
+            "--region",
+            "{{$.inputs.parameters['region']}}",
+            "--bq_dataset",
+            "{{$.inputs.parameters['bq_dataset']}}",
+            "--model_name",
+            "{{$.inputs.parameters['model_name']}}",
+            "--epochs",
+            "{{$.inputs.parameters['epochs']}}",
+            "--output_gcs_dir",
+            "{{$.inputs.parameters['output_gcs_dir']}}",
+            "--experiment",
+            "{{$.inputs.parameters['experiment']}}"
+          ],
+          "command": [
+            "python",
+            "rjld_multilabel_train.py"
+          ],
+          "image": "us-east1-docker.pkg.dev/{{$.inputs.parameters['project']}}/rjld-images/rjld-training:latest"
+        }
+      }
+    }
+  },
+  "pipelineInfo": {
+    "description": "RJLD Aim 2 multi-label thematic classification MLOps pipeline",
+    "name": "rjld-aim2-mlops"
+  },
+  "root": {
+    "dag": {
+      "tasks": {
+        "condition-1": {
+          "componentRef": {
+            "name": "comp-condition-1"
+          },
+          "dependentTasks": [
+            "evaluate-gate-op"
+          ],
+          "inputs": {
+            "parameters": {
+              "pipelinechannel--bq_dataset": {
+                "componentInputParameter": "bq_dataset"
+              },
+              "pipelinechannel--bucket": {
+                "componentInputParameter": "bucket"
+              },
+              "pipelinechannel--evaluate-gate-op-Output": {
+                "taskOutputParameter": {
+                  "outputParameterKey": "Output",
+                  "producerTask": "evaluate-gate-op"
+                }
+              },
+              "pipelinechannel--model_version": {
+                "componentInputParameter": "model_version"
+              },
+              "pipelinechannel--output_gcs_dir": {
+                "componentInputParameter": "output_gcs_dir"
+              },
+              "pipelinechannel--project": {
+                "componentInputParameter": "project"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "condition-1"
+          },
+          "triggerPolicy": {
+            "condition": "inputs.parameter_values['pipelinechannel--evaluate-gate-op-Output'] == true"
+          }
+        },
+        "evaluate-gate-op": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-evaluate-gate-op"
+          },
+          "dependentTasks": [
+            "train-op"
+          ],
+          "inputs": {
+            "parameters": {
+              "min_f1_macro": {
+                "runtimeValue": {
+                  "constant": 0.55
+                }
+              },
+              "model_gcs_dir": {
+                "componentInputParameter": "output_gcs_dir"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "evaluate-gate-op"
+          }
+        },
+        "export-annotation-batch-op": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-export-annotation-batch-op"
+          },
+          "inputs": {
+            "parameters": {
+              "bq_dataset": {
+                "componentInputParameter": "bq_dataset"
+              },
+              "bucket": {
+                "componentInputParameter": "bucket"
+              },
+              "n_per_label": {
+                "componentInputParameter": "n_per_label"
+              },
+              "project": {
+                "componentInputParameter": "project"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "export-annotation-batch-op"
+          }
+        },
+        "train-op": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-train-op"
+          },
+          "dependentTasks": [
+            "export-annotation-batch-op"
+          ],
+          "inputs": {
+            "parameters": {
+              "bq_dataset": {
+                "componentInputParameter": "bq_dataset"
+              },
+              "epochs": {
+                "componentInputParameter": "epochs"
+              },
+              "experiment": {
+                "runtimeValue": {
+                  "constant": "rjld-aim2-multilabel"
+                }
+              },
+              "model_name": {
+                "componentInputParameter": "model_name"
+              },
+              "output_gcs_dir": {
+                "componentInputParameter": "output_gcs_dir"
+              },
+              "project": {
+                "componentInputParameter": "project"
+              },
+              "region": {
+                "componentInputParameter": "region"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "train-op"
+          }
+        }
+      }
+    },
+    "inputDefinitions": {
+      "parameters": {
+        "bq_dataset": {
+          "defaultValue": "rjld",
+          "isOptional": true,
+          "parameterType": "STRING"
+        },
+        "bucket": {
+          "defaultValue": "",
+          "isOptional": true,
+          "parameterType": "STRING"
+        },
+        "epochs": {
+          "defaultValue": 4.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_INTEGER"
+        },
+        "model_name": {
+          "defaultValue": "roberta-base",
+          "isOptional": true,
+          "parameterType": "STRING"
+        },
+        "model_version": {
+          "defaultValue": "",
+          "isOptional": true,
+          "parameterType": "STRING"
+        },
+        "n_per_label": {
+          "defaultValue": 100.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_INTEGER"
+        },
+        "output_gcs_dir": {
+          "defaultValue": "",
+          "isOptional": true,
+          "parameterType": "STRING"
+        },
+        "project": {
+          "parameterType": "STRING"
+        },
+        "region": {
+          "defaultValue": "us-east1",
+          "isOptional": true,
+          "parameterType": "STRING"
+        }
+      }
+    }
+  },
+  "schemaVersion": "2.1.0",
+  "sdkVersion": "kfp-2.7.0"
+}

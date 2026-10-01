@@ -1,0 +1,15 @@
+# RJLD Collector — batch producer (Cloud Run Job)
+# Kept deliberately thin: no pandas/BQ-heavy deps beyond what the collector
+# and its Pub/Sub publish path need.
+#
+# Minimum Python: 3.11
+
+google-cloud-pubsub>=2.21.0
+google-cloud-storage>=2.14.0
+google-cloud-secret-manager>=2.16.0
+google-cloud-bigquery>=3.11.0   # read-only: fetch_existing_dedup_keys()
+google-auth>=2.28.0
+requests>=2.31.0
+pandas>=2.1.0                    # only used by the write_records_to_bigquery() fallback path
+db-dtypes>=1.2.0
+pyarrow>=14.0.0

@@ -1,0 +1,18 @@
+# RJLD Pipeline — GCP Batch + Streaming + MLOps Edition (v4)
+#
+# There is no single monolithic requirements.txt anymore: each container has
+# its own thin, purpose-specific requirements file so the lightweight
+# collector image doesn't carry PyTorch/transformers, and the training image
+# doesn't carry apache-beam. See:
+#
+#   requirements-collector.txt   – Dockerfile.collector (batch producer)
+#   requirements-pipeline.txt    – rjld_dataflow_pipeline.py (Dataflow) + Dockerfile.dashboard
+#   requirements-ml.txt          – Dockerfile.training, Dockerfile.scoring (Aim 2)
+#
+# For a local dry-run across the whole project (DirectRunner, no GPU), install all three:
+#   pip install -r requirements-collector.txt -r requirements-pipeline.txt -r requirements-ml.txt
+#
+# NOTE: jupyter / ipykernel are intentionally NOT listed anywhere in this
+# project. v4 has no notebooks — every step is a standalone script run as a
+# Cloud Run Job, a Dataflow job, or a Vertex AI Custom Training/Pipeline
+# step. See ARCHITECTURE.md.

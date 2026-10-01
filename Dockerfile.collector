@@ -1,0 +1,23 @@
+# ── RJLD Collector — Cloud Run Job image (batch producer) ───────────────────
+# Runs rjld_api_collectors.py::run_full_collection(), which now publishes
+# net-new postings to Pub/Sub instead of loading them directly into
+# BigQuery. See ARCHITECTURE.md §5.3 for the gcloud run jobs create /
+# Cloud Scheduler commands.
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements-collector.txt .
+RUN pip install --no-cache-dir -r requirements-collector.txt
+
+COPY rjld_pubsub_utils.py .
+COPY rjld_api_collectors.py .
+
+CMD ["python", "-c", "\
+import logging; \
+logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s'); \
+from rjld_api_collectors import run_full_collection; \
+records = run_full_collection(write_pubsub=True, write_bq=False, write_gcs=True); \
+print(f'Collection complete: {len(records)} records published/snapshotted')\
+"]

@@ -1,0 +1,20 @@
+# ── RJLD Aim 2 Training — Vertex AI Custom Training image ───────────────────
+# Fine-tunes a multi-label transformer (default roberta-base) on
+# annotation_gold. Launched via `gcloud ai custom-jobs create` or as a
+# component of rjld_vertex_pipeline.py — never interactively.
+#
+# GPU note: swap the base image for a CUDA-enabled one
+# (e.g. us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-2.py310) if
+# training on Vertex AI with an attached accelerator.
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements-ml.txt .
+RUN pip install --no-cache-dir -r requirements-ml.txt
+
+COPY rjld_labels.py .
+COPY rjld_multilabel_train.py .
+
+ENTRYPOINT ["python", "rjld_multilabel_train.py"]

@@ -1,0 +1,19 @@
+# RJLD Aim 2 — training (Dockerfile.training) and scoring/co-occurrence (Dockerfile.scoring)
+#
+# Minimum Python: 3.11
+
+torch>=2.2.0
+transformers>=4.40.0
+scikit-learn>=1.4.0
+statsmodels>=0.14.0
+networkx>=3.2
+pandas>=2.1.0
+google-cloud-bigquery>=3.11.0
+google-cloud-storage>=2.14.0
+google-cloud-aiplatform>=1.50.0
+google-auth>=2.28.0
+db-dtypes>=1.2.0
+pyarrow>=14.0.0
+kfp>=2.7.0
+# Add this line to requirements-ml.txt
+tensorboard
