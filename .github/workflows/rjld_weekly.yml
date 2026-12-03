@@ -1,0 +1,108 @@
+name: RJLD weekly collection + live dashboard
+
+on:
+  schedule:
+    - cron: '17 7 * * 3'   # Wednesdays 07:17 UTC (the job pipeline uses Jooble on Mondays)
+  workflow_dispatch:
+    inputs:
+      refresh_context:
+        description: 'Re-download Census ACS + IRS BMF even if less than 30 days old'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rjld-pages
+  cancel-in-progress: false
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements-live.txt pytest
+      - name: Offline tests
+        run: python -m pytest -q tests/test_live.py
+
+      - name: Fetch last published data from gh-pages
+        run: |
+          mkdir -p prev
+          if git fetch --depth=1 origin gh-pages 2>/dev/null; then
+            for f in postings.json meta.json context_state.json; do
+              git show FETCH_HEAD:data/$f > prev/$f 2>/dev/null || rm -f prev/$f
+            done
+          fi
+          ls -la prev
+
+      - name: Refresh state context (Census ACS + IRS BMF) monthly
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          FORCE: ${{ github.event.inputs.refresh_context }}
+        run: |
+          [ -f prev/context_state.json ] || cp seed/context_state_baseline.json prev/context_state.json
+          stale=$(python - <<'PY'
+          import json, datetime as dt
+          c = json.load(open('prev/context_state.json'))
+          t = dt.datetime.fromisoformat(c['generated_at'].replace('Z', '+00:00'))
+          print('yes' if (dt.datetime.now(dt.timezone.utc) - t).days >= 30 else 'no')
+          PY
+          )
+          if [ "$stale" = "yes" ] || [ "$FORCE" = "true" ]; then
+            python live/rjld_live_context.py --previous prev/context_state.json --out context_state.json
+          else
+            cp prev/context_state.json context_state.json
+          fi
+
+      - name: Collect postings (USAJobs, Jooble, SerpAPI)
+        env:
+          USAJOBS_KEY:   ${{ secrets.USAJOBS_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+          JOOBLE_KEY:    ${{ secrets.JOOBLE_KEY }}
+          SERPAPI_KEY:   ${{ secrets.SERPAPI_KEY }}
+        run: python live/rjld_live_collect.py --out out
+
+      - name: Save this week's raw run as a release
+        run: |
+          tag="rjld-data-$(date -u +%Y%m%d)-${{ github.run_id }}"
+          gh release create "$tag" out/rjld_*.json out/collection_status.json \
+            --title "RJLD collection $(date -u +%Y-%m-%d)" --notes "Weekly RJLD collection run."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Merge into cumulative dataset
+        run: |
+          args="--context context_state.json --out site/data --run $(ls out/rjld_*.json) --status out/collection_status.json"
+          [ -f prev/postings.json ] && args="$args --previous prev/postings.json"
+          [ -f prev/meta.json ] && args="$args --meta-prev prev/meta.json"
+          python live/rjld_live_build.py $args
+          cp dashboard/index.html site/index.html
+          touch site/.nojekyll
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site
+          publish_branch: gh-pages
+          force_orphan: true
+
+      - name: Fail the run if collection was incomplete
+        if: always()
+        # After the deploy, so partial data is still published, but a source that
+        # returned nothing shows the run as failed instead of silently succeeding.
+        run: |
+          python - <<'PY'
+          import json, sys
+          s = json.load(open('out/collection_status.json'))
+          print(json.dumps(s, indent=2))
+          if s.get('incomplete'):
+              print('::error::Collection incomplete. Empty sources:', s.get('empty_sources'))
+              sys.exit(1)
+          PY

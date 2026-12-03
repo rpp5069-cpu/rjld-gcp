@@ -1,0 +1,4 @@
+# Live dashboard pipeline (GitHub Actions). The GCP/Vertex stack has its own requirements files.
+requests>=2.31
+pandas>=2.1
+scipy>=1.11
