@@ -1,0 +1,45 @@
+{
+ "r": -0.402,
+ "p": 0.038,
+ "n_states": 27,
+ "n_postings": 72,
+ "x": "median_hh_income",
+ "y": "avg_digital_ratio",
+ "data": "USAJobs postings collected May 28, 2026 (Chaplain-related series and keywords); full posting text",
+ "economic_data": "Census ACS 2022 5-year, median household income",
+ "source_notebook": "Religious_Skills_Analysis.ipynb, Section 8",
+ "replication_note": "Reproduced exactly from the saved May 28 data (r = -0.4020, p = 0.0376). 19 of the 72 postings list more than one duty station (up to 96), and the notebook assigned each to whichever state name matched first in its lookup table (Charleston, West Virginia was counted as Virginia). The result depends on that choice.",
+ "sensitivity": [
+  {
+   "rule": "As published (notebook lookup)",
+   "n_states": 27,
+   "r": -0.402,
+   "p": 0.038
+  },
+  {
+   "rule": "Single-location postings only (53 of 72)",
+   "n_states": 27,
+   "r": -0.443,
+   "p": 0.021
+  },
+  {
+   "rule": "Multi-location postings split evenly across their states",
+   "n_states": 48,
+   "r": -0.273,
+   "p": 0.061
+  },
+  {
+   "rule": "First state listed",
+   "n_states": 30,
+   "r": -0.251,
+   "p": 0.18
+  },
+  {
+   "rule": "Counted in every listed state",
+   "n_states": 48,
+   "r": -0.191,
+   "p": 0.193
+  }
+ ],
+ "replication_script": "live/rjld_replicate_published.py"
+}
