@@ -42,3 +42,8 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Live dashboard pipeline working dirs (published data lives on gh-pages)
+out/
+prev/
+site/

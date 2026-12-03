@@ -1,0 +1,53 @@
+name: RJLD redeploy dashboard
+
+# Rebuilds the site from the data already on gh-pages (no collection) when the
+# dashboard or the build code changes.
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'dashboard/**'
+      - 'live/rjld_live_build.py'
+      - 'live/rjld_live_signals.py'
+      - 'seed/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rjld-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-live.txt
+      - name: Fetch last published data from gh-pages
+        run: |
+          mkdir -p prev
+          if git fetch --depth=1 origin gh-pages 2>/dev/null; then
+            for f in postings.json meta.json context_state.json; do
+              git show FETCH_HEAD:data/$f > prev/$f 2>/dev/null || rm -f prev/$f
+            done
+          fi
+          [ -f prev/context_state.json ] || cp seed/context_state_baseline.json prev/context_state.json
+      - name: Rebuild site
+        run: |
+          args="--context prev/context_state.json --out site/data"
+          [ -f prev/postings.json ] && args="$args --previous prev/postings.json"
+          [ -f prev/meta.json ] && args="$args --meta-prev prev/meta.json"
+          python live/rjld_live_build.py $args
+          cp dashboard/index.html site/index.html
+          touch site/.nojekyll
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site
+          publish_branch: gh-pages
+          force_orphan: true
