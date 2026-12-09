@@ -1,0 +1,180 @@
+{
+ "generated_at": "2026-12-09T22:28:38.884353+00:00",
+ "latest_run": "2026-12-09",
+ "total_postings": 5775,
+ "active_postings": 1183,
+ "runs": [
+  {
+   "date": "2026-07-14",
+   "kind": "baseline",
+   "kept": 4192,
+   "new": 4192,
+   "note": "Colab export (USAJobs + Jooble), July 9-14, 2026"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "weekly",
+   "kept": 1079,
+   "new": 932,
+   "sources": {
+    "USAJobs": {
+     "status": "ok",
+     "raw": 5209,
+     "kept": 11
+    },
+    "Jooble": {
+     "status": "ok",
+     "raw": 3000,
+     "kept": 962
+    },
+    "SerpAPI": {
+     "status": "ok",
+     "raw": 170,
+     "calls": 20,
+     "kept": 106
+    }
+   },
+   "incomplete": false
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "weekly",
+   "kept": 1183,
+   "new": 651,
+   "sources": {
+    "USAJobs": {
+     "status": "ok",
+     "raw": 5616,
+     "kept": 11
+    },
+    "Jooble": {
+     "status": "ok",
+     "raw": 2991,
+     "kept": 1072
+    },
+    "SerpAPI": {
+     "status": "ok",
+     "raw": 171,
+     "calls": 20,
+     "kept": 100
+    }
+   },
+   "incomplete": false
+  }
+ ],
+ "context": {
+  "acs_year": 2024,
+  "acs_note": null,
+  "irs_retrieved": "2026-12-03"
+ },
+ "published_finding": {
+  "r": -0.402,
+  "p": 0.038,
+  "n_states": 27,
+  "n_postings": 72,
+  "x": "median_hh_income",
+  "y": "avg_digital_ratio",
+  "data": "USAJobs postings collected May 28, 2026 (Chaplain-related series and keywords); full posting text",
+  "economic_data": "Census ACS 2022 5-year, median household income",
+  "source_notebook": "Religious_Skills_Analysis.ipynb, Section 8",
+  "replication_note": "Reproduced exactly from the saved May 28 data (r = -0.4020, p = 0.0376). 19 of the 72 postings list more than one duty station (up to 96), and the notebook assigned each to whichever state name matched first in its lookup table (Charleston, West Virginia was counted as Virginia). The result depends on that choice.",
+  "sensitivity": [
+   {
+    "rule": "As published (notebook lookup)",
+    "n_states": 27,
+    "r": -0.402,
+    "p": 0.038
+   },
+   {
+    "rule": "Single-location postings only (53 of 72)",
+    "n_states": 27,
+    "r": -0.443,
+    "p": 0.021
+   },
+   {
+    "rule": "Multi-location postings split evenly across their states",
+    "n_states": 48,
+    "r": -0.273,
+    "p": 0.061
+   },
+   {
+    "rule": "First state listed",
+    "n_states": 30,
+    "r": -0.251,
+    "p": 0.18
+   },
+   {
+    "rule": "Counted in every listed state",
+    "n_states": 48,
+    "r": -0.191,
+    "p": 0.193
+   }
+  ],
+  "replication_script": "live/rjld_replicate_published.py"
+ },
+ "live_correlations": {
+  "all_sources": {
+   "avg_digital_ratio|median_hh_income": {
+    "r": 0.1795,
+    "p": 0.2075,
+    "n_states": 51
+   },
+   "avg_digital_ratio|poverty_rate": {
+    "r": -0.1289,
+    "p": 0.3672,
+    "n_states": 51
+   },
+   "avg_digital_ratio|broadband_rate": {
+    "r": 0.2511,
+    "p": 0.0756,
+    "n_states": 51
+   },
+   "avg_digital_ratio|orgs_per_100k": {
+    "r": 0.3352,
+    "p": 0.0162,
+    "n_states": 51
+   },
+   "pct_digital_forward|median_hh_income": {
+    "r": 0.2297,
+    "p": 0.105,
+    "n_states": 51
+   },
+   "pct_digital_forward|poverty_rate": {
+    "r": -0.1583,
+    "p": 0.2673,
+    "n_states": 51
+   },
+   "pct_digital_forward|broadband_rate": {
+    "r": 0.2672,
+    "p": 0.058,
+    "n_states": 51
+   },
+   "pct_digital_forward|orgs_per_100k": {
+    "r": 0.1469,
+    "p": 0.3036,
+    "n_states": 51
+   },
+   "pct_has_virtual|median_hh_income": {
+    "r": 0.1013,
+    "p": 0.4795,
+    "n_states": 51
+   },
+   "pct_has_virtual|poverty_rate": {
+    "r": -0.0554,
+    "p": 0.6994,
+    "n_states": 51
+   },
+   "pct_has_virtual|broadband_rate": {
+    "r": 0.1633,
+    "p": 0.2523,
+    "n_states": 51
+   },
+   "pct_has_virtual|orgs_per_100k": {
+    "r": 0.3382,
+    "p": 0.0152,
+    "n_states": 51
+   }
+  },
+  "usajobs_only": {}
+ }
+}
