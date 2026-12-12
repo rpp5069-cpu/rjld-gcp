@@ -1,0 +1,46 @@
+name: Author Check
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  check-authors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject commits with Claude authorship
+        run: |
+          # Determine the range of commits introduced by this push.
+          # On a new branch (before is all-zeros), check only the pushed tip.
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="$AFTER~1..$AFTER"
+          else
+            RANGE="$BEFORE..$AFTER"
+          fi
+
+          BAD=$(git log "$RANGE" --format="%H %ae" 2>/dev/null \
+                | grep -i 'anthropic' || true)
+
+          if [ -n "$BAD" ]; then
+            echo "ERROR: One or more commits have Claude as author:"
+            echo "$BAD"
+            exit 1
+          fi
+
+          BAD_MSG=$(git log "$RANGE" --format="%H %B" 2>/dev/null \
+                    | grep -i 'Co-authored-by.*Claude\|Claude-Session:\|Generated with \[Claude\|claude\.ai/code' || true)
+
+          if [ -n "$BAD_MSG" ]; then
+            echo "ERROR: One or more commit messages contain Claude attribution lines:"
+            echo "$BAD_MSG"
+            exit 1
+          fi
+
+          echo "All commits in this push are clean."
