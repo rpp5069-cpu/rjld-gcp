@@ -1,7 +1,7 @@
 # RJLD — GCP Architecture & Deployment Guide (v4)
 
 **Religious Job Listings Dataset — Batch + Streaming + MLOps Edition**
-Penn State Great Valley · D.Eng. Dissertation Research
+Penn State Great Valley · Research project
 Co-authored with Satish M. Srinivasan
 
 ---
