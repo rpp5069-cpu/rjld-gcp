@@ -63,6 +63,14 @@ postings) is merged in as the baseline, so the record starts there.
   statistics. Thematic labels are keyword-tagged (`rjld_labels.SEED_KEYWORDS`),
   not the RoBERTa classifier's output.
 
+## Corrected finding (r = −0.331, p = 0.085)
+
+The published analysis counted one posting in Charleston, West Virginia as
+Virginia. Counting it as West Virginia gives 28 places (27 states and DC),
+r = −0.331, p = 0.085, which is not significant at .05. Every other posting
+keeps its published assignment. The site and the live dashboard lead with this
+result, and `live/rjld_replicate_published.py` prints it.
+
 ## Published finding (r = −0.402, p = 0.038)
 
 `python live/rjld_replicate_published.py` reproduces it from
@@ -72,9 +80,10 @@ other rules for postings with several duty stations:
 | Rule | States | r | p |
 |---|---|---|---|
 | As published (notebook lookup) | 27 | −0.402 | 0.038 |
+| Corrected: Charleston posting counted as West Virginia | 28 | −0.331 | 0.085 |
 | Single-location postings only (53 of 72) | 27 | −0.443 | 0.021 |
 | Multi-location split evenly | 48 | −0.273 | 0.061 |
 | First state listed | 30 | −0.251 | 0.180 |
 | Counted in every listed state | 48 | −0.191 | 0.193 |
 
-The notebook's lookup also counted Charleston, West Virginia as Virginia.
+The States column counts DC, and the 48-place rows also count Puerto Rico.

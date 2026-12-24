@@ -373,10 +373,14 @@ footer p + p { margin-top: 6px; }
       return '<tr><td>' + esc(s.rule) + '</td><td class="num">' + s.n_states + '</td><td class="num">' +
         (s.r < 0 ? '−' : '+') + Math.abs(s.r).toFixed(3) + '</td><td class="num">' + s.p.toFixed(3) + '</td></tr>';
     }).join('');
+    var c = p.corrected; // absent from data built before the correction
+    var stat = function (x) { return 'r = ' + (x.r < 0 ? '−' : '') + Math.abs(x.r).toFixed(3) + ' (p = ' + x.p.toFixed(3) + ')'; };
     $('published').innerHTML =
-      '<div class="note"><b>Published finding:</b> r = −' + Math.abs(p.r).toFixed(3) + ' (p = ' + p.p.toFixed(3) + ') across ' +
-      p.n_states + ' states, from ' + p.n_postings + ' ' + esc(p.data) + '. ' + esc(p.replication_note) +
-      '<table class="sens"><thead><tr><th>How multi-location postings are assigned to states</th><th class="num">States</th><th class="num">r</th><th class="num">p</th></tr></thead><tbody>' +
+      '<div class="note">' +
+      (c ? '<p style="margin:0 0 8px"><b>Corrected finding: ' + stat(c) + ', ' + esc(c.places) + '</b><br>' + esc(c.note) + '</p>' : '') +
+      '<b>Originally published:</b> ' + stat(p) + ' across ' +
+      p.n_states + ' places, from ' + p.n_postings + ' ' + esc(p.data) + '. ' + esc(p.replication_note) +
+      '<table class="sens"><thead><tr><th>How multi-location postings are assigned to states</th><th class="num">Places</th><th class="num">r</th><th class="num">p</th></tr></thead><tbody>' +
       rows + '</tbody></table></div>';
   }
 

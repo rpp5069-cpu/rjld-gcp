@@ -1,4 +1,5 @@
 {
+ "label": "Published (original analysis)",
  "r": -0.402,
  "p": 0.038,
  "n_states": 27,
@@ -9,12 +10,28 @@
  "economic_data": "Census ACS 2022 5-year, median household income",
  "source_notebook": "Religious_Skills_Analysis.ipynb, Section 8",
  "replication_note": "Reproduced exactly from the saved May 28 data (r = -0.4020, p = 0.0376). 19 of the 72 postings list more than one duty station (up to 96), and the notebook assigned each to whichever state name matched first in its lookup table (Charleston, West Virginia was counted as Virginia). The result depends on that choice.",
+ "corrected": {
+  "label": "Corrected (Charleston posting counted as West Virginia)",
+  "r": -0.331,
+  "p": 0.085,
+  "n_states": 28,
+  "places": "27 states and DC",
+  "n_postings": 72,
+  "significant_at_05": false,
+  "note": "One posting in Charleston, West Virginia was counted as Virginia in the published analysis. Moving it adds West Virginia as a place; every other posting keeps its published assignment. r = -0.3313, p = 0.0850."
+ },
  "sensitivity": [
   {
    "rule": "As published (notebook lookup)",
    "n_states": 27,
    "r": -0.402,
    "p": 0.038
+  },
+  {
+   "rule": "Corrected: Charleston posting counted as West Virginia",
+   "n_states": 28,
+   "r": -0.331,
+   "p": 0.085
   },
   {
    "rule": "Single-location postings only (53 of 72)",

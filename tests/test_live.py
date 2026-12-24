@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "live"))
 
 import rjld_live_collect as collect  # noqa: E402
 from rjld_live_signals import classify_typology, extract_state, tag_skill_signals  # noqa: E402
+from rjld_replicate_published import replicate  # noqa: E402
 
 
 def test_state_extraction():
@@ -31,6 +32,21 @@ def test_signals_match_published_notebook():
     d = pd.read_csv(os.path.join(ROOT, "seed", "usajobs_spiritual_20260528_1850.csv.gz"))
     ours = d.full_text_concat.map(lambda t: tag_skill_signals(t)["digital_ratio"])
     assert (abs(ours - d.digital_ratio) < 1e-9).all()
+
+
+def test_replication_prints_published_and_corrected():
+    """The script's published and corrected rows must match seed/published_finding.json."""
+    seed = os.path.join(ROOT, "seed")
+    with open(os.path.join(seed, "context_state_baseline.json")) as f:
+        n_postings, results = replicate(json.load(f))
+    with open(os.path.join(seed, "published_finding.json"), encoding="utf-8") as f:
+        saved = json.load(f)
+    assert n_postings == saved["n_postings"]
+    for rule, want in (("As published (notebook lookup)", saved),
+                       ("Corrected: Charleston counted as WV", saved["corrected"])):
+        n, r, p = results[rule]
+        assert (n, round(r, 3), round(p, 3)) == (want["n_states"], want["r"], want["p"]), rule
+    assert (saved["corrected"]["r"], saved["corrected"]["p"]) == (-0.331, 0.085)
 
 
 def test_typology_cutoffs():
