@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RJLD Live Dashboard — Religious Job Listings Dataset</title>
-<meta name="description" content="Weekly-updated dataset of U.S. religious and spiritual-care job postings: digital vs. traditional skill signals by state, with Census income context.">
+<meta name="description" content="Weekly-updated dataset of U.S. religious and spiritual-care job postings: digital and traditional keyword matches by state, with Census income context.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -109,7 +109,7 @@ footer p + p { margin-top: 6px; }
 <header class="site-header">
   <div class="badge">Live · updated weekly</div>
   <h1>Religious Job Listings Dataset (RJLD)</h1>
-  <p>U.S. job postings for chaplains, pastors, clergy and other spiritual-care roles, collected every week from USAJobs, Jooble and Google Jobs. Each posting is tagged for digital vs. traditional skill signals and linked to state income data from the Census.</p>
+  <p>U.S. job postings for chaplains, pastors, clergy and other spiritual-care roles, collected every week from USAJobs, Jooble and Google Jobs. Each posting is checked against lists of digital and traditional keywords and linked to state income data from the Census.</p>
 </header>
 
 <div id="loader">Loading the dataset…</div>
@@ -141,14 +141,14 @@ footer p + p { margin-top: 6px; }
       <div class="kpi"><div class="v" id="k-total">–</div><div class="l">Postings in view</div></div>
       <div class="kpi"><div class="v" id="k-latest">–</div><div class="l" id="k-latest-l">In the latest run</div></div>
       <div class="kpi"><div class="v" id="k-states">–</div><div class="l">Places with postings</div></div>
-      <div class="kpi"><div class="v" id="k-digital">–</div><div class="l">Mention a digital skill</div></div>
+      <div class="kpi"><div class="v" id="k-digital">–</div><div class="l">Match a digital keyword</div></div>
       <div class="kpi"><div class="v" id="k-salary">–</div><div class="l">Median advertised salary</div></div>
     </section>
 
     <div class="grid">
       <section class="card wide">
-        <h2>Digital skill signals vs. state median household income</h2>
-        <p class="sub">Each dot is a state: average digital ratio of its postings (digital terms ÷ all skill terms) against Census median household income. Recomputed live for the filters above; states with no digital terms sit on the baseline unlabeled (hover for details).</p>
+        <h2>Keyword score vs. state median household income</h2>
+        <p class="sub">Each dot is a state: average keyword score of its postings (digital keywords ÷ all listed keywords matched) against Census median household income. The score counts keyword matches and doesn't measure demand for digital skills. Recomputed live for the filters above; states with no digital keywords sit on the baseline unlabeled (hover for details).</p>
         <div class="stat-row">
           <div class="stat"><b id="c-r">–</b><span>Pearson r (live)</span></div>
           <div class="stat"><b id="c-p">–</b><span>p-value</span></div>
@@ -156,7 +156,7 @@ footer p + p { margin-top: 6px; }
           <div class="fg" style="margin-left:auto"><label class="fl" for="f-min">Min postings per state</label>
             <select id="f-min"><option value="1">1 (as published)</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option></select></div>
         </div>
-        <div id="ch-scatter" class="chart tall" role="img" aria-label="Scatter plot of state digital ratio against median household income"></div>
+        <div id="ch-scatter" class="chart tall" role="img" aria-label="Scatter plot of average keyword score by state against median household income"></div>
         <div id="published"></div>
       </section>
 
@@ -214,7 +214,7 @@ footer p + p { margin-top: 6px; }
 
   <footer>
     <p id="foot-data"></p>
-    <p>Method: skill dictionaries, digital ratio and typology cut-offs follow the RJLD analysis notebooks. Live postings are tagged from title plus listing snippet (USAJobs: job summary), while the published analysis used full USAJobs posting text, so live and published values are not directly comparable. Postings are deduplicated on title + organization + location.</p>
+    <p>Method: keyword lists, keyword score (<code>digital_ratio</code> in the CSV) and typology cut-offs follow the RJLD analysis notebooks. Live postings are tagged from title plus listing snippet (USAJobs: job summary), while the published analysis used full USAJobs posting text, so live and published values are not directly comparable. Postings are deduplicated on title + organization + location.</p>
     <p>Rickey Patel · D.Eng. research, Penn State · with Satish M. Srinivasan</p>
   </footer>
 </div>
@@ -355,7 +355,7 @@ footer p + p { margin-top: 6px; }
       marker: { size: pts.map(function (p) { return 8 + Math.min(14, Math.sqrt(p.n) * 1.6); }), color: css('--s1'), opacity: 0.85,
                 line: { width: 2, color: css('--surface') } },
       customdata: pts.map(function (p) { return [p.name, p.n]; }),
-      hovertemplate: '<b>%{customdata[0]}</b><br>Median household income $%{x:,.0f}<br>Avg digital ratio %{y:.3f}<br>%{customdata[1]:,} postings<extra></extra>'
+      hovertemplate: '<b>%{customdata[0]}</b><br>Median household income $%{x:,.0f}<br>Avg keyword score %{y:.3f}<br>%{customdata[1]:,} postings<extra></extra>'
     }];
     if (res) {
       var xs = pts.map(function (p) { return p.inc; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
@@ -364,7 +364,7 @@ footer p + p { margin-top: 6px; }
         line: { color: css('--text-2'), width: 2, dash: 'dot' }, hoverinfo: 'skip' });
     }
     plot('ch-scatter', data, { xaxis: { title: { text: 'Median household income (ACS ' + (META.context.acs_year || '') + ')' }, tickprefix: '$', tickformat: ',.0f' },
-      yaxis: { title: { text: 'Average digital ratio' }, rangemode: 'tozero' }, margin: { l: 60, r: 16, t: 8, b: 48 } });
+      yaxis: { title: { text: 'Average keyword score' }, rangemode: 'tozero' }, margin: { l: 60, r: 16, t: 8, b: 48 } });
   }
 
   function renderPublished() {
