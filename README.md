@@ -38,6 +38,6 @@ The project page describes the methods, the corrections and the limits: <https:/
 
 ## Reuse and data
 
-**Posting snippets in public files.** The weekly release files, the published dashboard data (`postings.json` on GitHub Pages) and the files in `seed/` include short posting snippets collected from Jooble (up to about 300 characters), from Google Jobs through SerpAPI, and from USAJOBS. Whether the Jooble and SerpAPI snippets may be redistributed is under review, so please do not reuse or re-share them until this note is updated.
+**Posting snippets in public files.** The weekly release files, the published dashboard data (`postings.json` on GitHub Pages) and the files in `seed/` include short posting snippets collected from Jooble (up to about 300 characters), from Google Jobs through SerpAPI, and from USAJOBS. The Jooble and SerpAPI terms on redistributing snippets have not been confirmed, so please check them before reusing or re-sharing these snippets.
 
 No license has been chosen for this repository, and public availability does not grant permission to reuse its code, data or documents. Please contact me before reusing anything. The data comes from USAJOBS, Jooble, SerpAPI and other sources named above, and each source has its own terms.
