@@ -1,7 +1,7 @@
 # Religious Job Listings Dataset (RJLD)
 
 A dataset and pipeline for U.S. religious job postings, with a weekly live dashboard on GitHub Pages.
-Independent project by Rickey Patel.
+A research collaboration.
 
 - **Live dashboard:** https://rpp5069-cpu.github.io/rjld-gcp/
 
