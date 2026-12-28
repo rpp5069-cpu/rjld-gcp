@@ -15,3 +15,27 @@ D.Eng. research, Penn State Great Valley, with Dr. Satish M. Srinivasan.
 
 API keys (USAJOBS, Jooble, SerpAPI, Census) are kept as repository secrets, and GCP services use attached
 service accounts. No key files are committed.
+
+## Status
+
+- The weekly live dashboard runs in GitHub Actions (`.github/workflows/rjld_weekly.yml`). The four most recent workflow runs (Dec 3–23, 2026) succeeded, and each weekly run publishes a release with its collection files.
+- This describes scheduled activity. This repository does not document users, adoption or impact.
+- Whether the RoBERTa classifier has been fine-tuned is not verified; see the project page below.
+
+## Tests
+
+- `pip install -r requirements-live.txt pytest`, then `python -m pytest tests/test_live.py`: 5 tests. They passed on 2026-12-27 on Python 3.13 (Windows).
+- The weekly workflow runs the same tests (the "Offline tests" step) before it collects data.
+- The tests need no API keys. Collection needs the keys named above. The GCP pipeline has not been re-run for this documentation.
+
+## Methods and limits
+
+The project page describes the methods, the corrections and the limits: <https://rickeypatel.com/engineering/rjld.html>. In summary, as stated there:
+
+- The original exploratory sample is 72 USAJOBS postings from May 28, 2026. After fixing a location error, its result is r = −0.331, p = 0.085 (27 states and DC), not statistically significant. The earlier r = −0.402, p = 0.038 counted one West Virginia posting as Virginia.
+- The larger live dataset (December 23, 2026) gives r = +0.108, p = 0.456 across 49 states and DC. It is not a direct comparison, because it adds other job boards and uses newer income data.
+- The classifier is designed with an inter-annotator agreement gate (Cohen's κ ≥ 0.6 per label); RoBERTa fine-tuning is not yet verified.
+
+## Reuse and data
+
+No license has been chosen for this repository, and public availability does not grant permission to reuse its code, data or documents. Please contact me before reusing anything. The data comes from USAJOBS, Jooble, SerpAPI and other sources named above, and each source has its own terms.
