@@ -1,0 +1,528 @@
+{
+ "generated_at": "2026-12-03T16:17:36.329540+00:00",
+ "acs_year": 2024,
+ "acs_note": null,
+ "irs_retrieved": "2026-12-03",
+ "states": {
+  "AL": {
+   "name": "Alabama",
+   "fips": "01",
+   "median_hh_income": 63999.0,
+   "poverty_rate": 15.62,
+   "broadband_rate": 87.47,
+   "population": 5086768.0,
+   "religious_orgs": 3179,
+   "orgs_per_100k": 62.5
+  },
+  "AK": {
+   "name": "Alaska",
+   "fips": "02",
+   "median_hh_income": 92788.0,
+   "poverty_rate": 10.14,
+   "broadband_rate": 91.92,
+   "population": 735706.0,
+   "religious_orgs": 395,
+   "orgs_per_100k": 53.7
+  },
+  "AZ": {
+   "name": "Arizona",
+   "fips": "04",
+   "median_hh_income": 79964.0,
+   "poverty_rate": 12.48,
+   "broadband_rate": 91.55,
+   "population": 7378838.0,
+   "religious_orgs": 3484,
+   "orgs_per_100k": 47.2
+  },
+  "AR": {
+   "name": "Arkansas",
+   "fips": "05",
+   "median_hh_income": 60773.0,
+   "poverty_rate": 15.99,
+   "broadband_rate": 86.73,
+   "population": 3049391.0,
+   "religious_orgs": 1789,
+   "orgs_per_100k": 58.7
+  },
+  "CA": {
+   "name": "California",
+   "fips": "06",
+   "median_hh_income": 99122.0,
+   "poverty_rate": 12.01,
+   "broadband_rate": 93.46,
+   "population": 39287377.0,
+   "religious_orgs": 25392,
+   "orgs_per_100k": 64.6
+  },
+  "CO": {
+   "name": "Colorado",
+   "fips": "08",
+   "median_hh_income": 95470.0,
+   "poverty_rate": 9.44,
+   "broadband_rate": 93.52,
+   "population": 5862189.0,
+   "religious_orgs": 3596,
+   "orgs_per_100k": 61.3
+  },
+  "CT": {
+   "name": "Connecticut",
+   "fips": "09",
+   "median_hh_income": 95781.0,
+   "poverty_rate": 10.02,
+   "broadband_rate": 92.18,
+   "population": 3624508.0,
+   "religious_orgs": 1791,
+   "orgs_per_100k": 49.4
+  },
+  "DE": {
+   "name": "Delaware",
+   "fips": "10",
+   "median_hh_income": 84954.0,
+   "poverty_rate": 10.41,
+   "broadband_rate": 92.35,
+   "population": 1021191.0,
+   "religious_orgs": 908,
+   "orgs_per_100k": 88.9
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "fips": "11",
+   "median_hh_income": 109870.0,
+   "poverty_rate": 15.44,
+   "broadband_rate": 91.2,
+   "population": 681294.0,
+   "religious_orgs": 605,
+   "orgs_per_100k": 88.8
+  },
+  "FL": {
+   "name": "Florida",
+   "fips": "12",
+   "median_hh_income": 74568.0,
+   "poverty_rate": 12.57,
+   "broadband_rate": 91.61,
+   "population": 22416077.0,
+   "religious_orgs": 17062,
+   "orgs_per_100k": 76.1
+  },
+  "GA": {
+   "name": "Georgia",
+   "fips": "13",
+   "median_hh_income": 77353.0,
+   "poverty_rate": 13.39,
+   "broadband_rate": 90.97,
+   "population": 10940407.0,
+   "religious_orgs": 9266,
+   "orgs_per_100k": 84.7
+  },
+  "HI": {
+   "name": "Hawaii",
+   "fips": "15",
+   "median_hh_income": 100389.0,
+   "poverty_rate": 10.04,
+   "broadband_rate": 92.03,
+   "population": 1445235.0,
+   "religious_orgs": 766,
+   "orgs_per_100k": 53.0
+  },
+  "ID": {
+   "name": "Idaho",
+   "fips": "16",
+   "median_hh_income": 77800.0,
+   "poverty_rate": 10.59,
+   "broadband_rate": 91.89,
+   "population": 1934262.0,
+   "religious_orgs": 791,
+   "orgs_per_100k": 40.9
+  },
+  "IL": {
+   "name": "Illinois",
+   "fips": "17",
+   "median_hh_income": 83390.0,
+   "poverty_rate": 11.81,
+   "broadband_rate": 90.75,
+   "population": 12694798.0,
+   "religious_orgs": 6933,
+   "orgs_per_100k": 54.6
+  },
+  "IN": {
+   "name": "Indiana",
+   "fips": "18",
+   "median_hh_income": 71957.0,
+   "poverty_rate": 12.34,
+   "broadband_rate": 89.88,
+   "population": 6851073.0,
+   "religious_orgs": 4436,
+   "orgs_per_100k": 64.7
+  },
+  "IA": {
+   "name": "Iowa",
+   "fips": "19",
+   "median_hh_income": 75059.0,
+   "poverty_rate": 11.08,
+   "broadband_rate": 88.85,
+   "population": 3210507.0,
+   "religious_orgs": 1244,
+   "orgs_per_100k": 38.7
+  },
+  "KS": {
+   "name": "Kansas",
+   "fips": "20",
+   "median_hh_income": 74275.0,
+   "poverty_rate": 11.28,
+   "broadband_rate": 90.69,
+   "population": 2947197.0,
+   "religious_orgs": 1441,
+   "orgs_per_100k": 48.9
+  },
+  "KY": {
+   "name": "Kentucky",
+   "fips": "21",
+   "median_hh_income": 63726.0,
+   "poverty_rate": 16.06,
+   "broadband_rate": 88.62,
+   "population": 4534824.0,
+   "religious_orgs": 2208,
+   "orgs_per_100k": 48.7
+  },
+  "LA": {
+   "name": "Louisiana",
+   "fips": "22",
+   "median_hh_income": 60756.0,
+   "poverty_rate": 18.93,
+   "broadband_rate": 86.59,
+   "population": 4611961.0,
+   "religious_orgs": 2908,
+   "orgs_per_100k": 63.1
+  },
+  "ME": {
+   "name": "Maine",
+   "fips": "23",
+   "median_hh_income": 74733.0,
+   "poverty_rate": 10.75,
+   "broadband_rate": 90.29,
+   "population": 1387817.0,
+   "religious_orgs": 368,
+   "orgs_per_100k": 26.5
+  },
+  "MD": {
+   "name": "Maryland",
+   "fips": "24",
+   "median_hh_income": 103678.0,
+   "poverty_rate": 9.45,
+   "broadband_rate": 92.4,
+   "population": 6206011.0,
+   "religious_orgs": 5855,
+   "orgs_per_100k": 94.3
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "fips": "25",
+   "median_hh_income": 103960.0,
+   "poverty_rate": 10.04,
+   "broadband_rate": 92.8,
+   "population": 7044056.0,
+   "religious_orgs": 3048,
+   "orgs_per_100k": 43.3
+  },
+  "MI": {
+   "name": "Michigan",
+   "fips": "26",
+   "median_hh_income": 72875.0,
+   "poverty_rate": 13.21,
+   "broadband_rate": 90.54,
+   "population": 10077761.0,
+   "religious_orgs": 4688,
+   "orgs_per_100k": 46.5
+  },
+  "MN": {
+   "name": "Minnesota",
+   "fips": "27",
+   "median_hh_income": 89062.0,
+   "poverty_rate": 9.3,
+   "broadband_rate": 91.62,
+   "population": 5739445.0,
+   "religious_orgs": 2372,
+   "orgs_per_100k": 41.3
+  },
+  "MS": {
+   "name": "Mississippi",
+   "fips": "28",
+   "median_hh_income": 56447.0,
+   "poverty_rate": 18.9,
+   "broadband_rate": 84.09,
+   "population": 2946779.0,
+   "religious_orgs": 1689,
+   "orgs_per_100k": 57.3
+  },
+  "MO": {
+   "name": "Missouri",
+   "fips": "29",
+   "median_hh_income": 70702.0,
+   "poverty_rate": 12.58,
+   "broadband_rate": 89.27,
+   "population": 6191814.0,
+   "religious_orgs": 3954,
+   "orgs_per_100k": 63.9
+  },
+  "MT": {
+   "name": "Montana",
+   "fips": "30",
+   "median_hh_income": 72509.0,
+   "poverty_rate": 11.51,
+   "broadband_rate": 89.42,
+   "population": 1116875.0,
+   "religious_orgs": 631,
+   "orgs_per_100k": 56.5
+  },
+  "NE": {
+   "name": "Nebraska",
+   "fips": "31",
+   "median_hh_income": 76475.0,
+   "poverty_rate": 10.6,
+   "broadband_rate": 90.56,
+   "population": 1978707.0,
+   "religious_orgs": 777,
+   "orgs_per_100k": 39.3
+  },
+  "NV": {
+   "name": "Nevada",
+   "fips": "32",
+   "median_hh_income": 78260.0,
+   "poverty_rate": 12.42,
+   "broadband_rate": 92.03,
+   "population": 3184612.0,
+   "religious_orgs": 1397,
+   "orgs_per_100k": 43.9
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "fips": "33",
+   "median_hh_income": 99031.0,
+   "poverty_rate": 7.25,
+   "broadband_rate": 92.92,
+   "population": 1394868.0,
+   "religious_orgs": 386,
+   "orgs_per_100k": 27.7
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "fips": "34",
+   "median_hh_income": 103556.0,
+   "poverty_rate": 9.72,
+   "broadband_rate": 92.8,
+   "population": 9343809.0,
+   "religious_orgs": 6648,
+   "orgs_per_100k": 71.1
+  },
+  "NM": {
+   "name": "New Mexico",
+   "fips": "35",
+   "median_hh_income": 64059.0,
+   "poverty_rate": 17.84,
+   "broadband_rate": 86.54,
+   "population": 2120246.0,
+   "religious_orgs": 968,
+   "orgs_per_100k": 45.7
+  },
+  "NY": {
+   "name": "New York",
+   "fips": "36",
+   "median_hh_income": 85974.0,
+   "poverty_rate": 14.01,
+   "broadband_rate": 90.85,
+   "population": 19852366.0,
+   "religious_orgs": 16098,
+   "orgs_per_100k": 81.1
+  },
+  "NC": {
+   "name": "North Carolina",
+   "fips": "37",
+   "median_hh_income": 72388.0,
+   "poverty_rate": 13.03,
+   "broadband_rate": 90.08,
+   "population": 10730404.0,
+   "religious_orgs": 8033,
+   "orgs_per_100k": 74.9
+  },
+  "ND": {
+   "name": "North Dakota",
+   "fips": "38",
+   "median_hh_income": 76657.0,
+   "poverty_rate": 10.82,
+   "broadband_rate": 88.72,
+   "population": 784841.0,
+   "religious_orgs": 264,
+   "orgs_per_100k": 33.6
+  },
+  "OH": {
+   "name": "Ohio",
+   "fips": "39",
+   "median_hh_income": 71389.0,
+   "poverty_rate": 13.29,
+   "broadband_rate": 90.1,
+   "population": 11810293.0,
+   "religious_orgs": 6054,
+   "orgs_per_100k": 51.3
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "fips": "40",
+   "median_hh_income": 65039.0,
+   "poverty_rate": 15.34,
+   "broadband_rate": 88.86,
+   "population": 4028634.0,
+   "religious_orgs": 2723,
+   "orgs_per_100k": 67.6
+  },
+  "OR": {
+   "name": "Oregon",
+   "fips": "41",
+   "median_hh_income": 83011.0,
+   "poverty_rate": 11.94,
+   "broadband_rate": 92.4,
+   "population": 4254293.0,
+   "religious_orgs": 1832,
+   "orgs_per_100k": 43.1
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "fips": "42",
+   "median_hh_income": 77971.0,
+   "poverty_rate": 11.71,
+   "broadband_rate": 89.74,
+   "population": 13018639.0,
+   "religious_orgs": 6343,
+   "orgs_per_100k": 48.7
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "fips": "44",
+   "median_hh_income": 87796.0,
+   "poverty_rate": 11.16,
+   "broadband_rate": 91.74,
+   "population": 1101801.0,
+   "religious_orgs": 407,
+   "orgs_per_100k": 36.9
+  },
+  "SC": {
+   "name": "South Carolina",
+   "fips": "45",
+   "median_hh_income": 69324.0,
+   "poverty_rate": 14.07,
+   "broadband_rate": 88.8,
+   "population": 5296225.0,
+   "religious_orgs": 3570,
+   "orgs_per_100k": 67.4
+  },
+  "SD": {
+   "name": "South Dakota",
+   "fips": "46",
+   "median_hh_income": 75081.0,
+   "poverty_rate": 11.93,
+   "broadband_rate": 89.63,
+   "population": 907428.0,
+   "religious_orgs": 416,
+   "orgs_per_100k": 45.8
+  },
+  "TN": {
+   "name": "Tennessee",
+   "fips": "47",
+   "median_hh_income": 69595.0,
+   "poverty_rate": 13.76,
+   "broadband_rate": 89.2,
+   "population": 7066383.0,
+   "religious_orgs": 4590,
+   "orgs_per_100k": 65.0
+  },
+  "TX": {
+   "name": "Texas",
+   "fips": "48",
+   "median_hh_income": 78476.0,
+   "poverty_rate": 13.79,
+   "broadband_rate": 91.35,
+   "population": 30188424.0,
+   "religious_orgs": 22663,
+   "orgs_per_100k": 75.1
+  },
+  "UT": {
+   "name": "Utah",
+   "fips": "49",
+   "median_hh_income": 95166.0,
+   "poverty_rate": 8.5,
+   "broadband_rate": 93.36,
+   "population": 3392331.0,
+   "religious_orgs": 662,
+   "orgs_per_100k": 19.5
+  },
+  "VT": {
+   "name": "Vermont",
+   "fips": "50",
+   "median_hh_income": 81203.0,
+   "poverty_rate": 10.05,
+   "broadband_rate": 89.74,
+   "population": 647106.0,
+   "religious_orgs": 193,
+   "orgs_per_100k": 29.8
+  },
+  "VA": {
+   "name": "Virginia",
+   "fips": "51",
+   "median_hh_income": 93170.0,
+   "poverty_rate": 9.89,
+   "broadband_rate": 91.01,
+   "population": 8705170.0,
+   "religious_orgs": 5478,
+   "orgs_per_100k": 62.9
+  },
+  "WA": {
+   "name": "Washington",
+   "fips": "53",
+   "median_hh_income": 98141.0,
+   "poverty_rate": 9.9,
+   "broadband_rate": 93.6,
+   "population": 7816116.0,
+   "religious_orgs": 3164,
+   "orgs_per_100k": 40.5
+  },
+  "WV": {
+   "name": "West Virginia",
+   "fips": "54",
+   "median_hh_income": 59608.0,
+   "poverty_rate": 16.71,
+   "broadband_rate": 86.07,
+   "population": 1778373.0,
+   "religious_orgs": 731,
+   "orgs_per_100k": 41.1
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "fips": "55",
+   "median_hh_income": 77485.0,
+   "poverty_rate": 10.55,
+   "broadband_rate": 90.31,
+   "population": 5914872.0,
+   "religious_orgs": 2109,
+   "orgs_per_100k": 35.7
+  },
+  "WY": {
+   "name": "Wyoming",
+   "fips": "56",
+   "median_hh_income": 76176.0,
+   "poverty_rate": 10.53,
+   "broadband_rate": 89.44,
+   "population": 582397.0,
+   "religious_orgs": 292,
+   "orgs_per_100k": 50.1
+  },
+  "PR": {
+   "name": "Puerto Rico",
+   "fips": "72",
+   "median_hh_income": 26297.0,
+   "poverty_rate": 40.53,
+   "broadband_rate": 80.56,
+   "population": 3234309.0,
+   "religious_orgs": 213,
+   "orgs_per_100k": 6.6
+  }
+ }
+}
